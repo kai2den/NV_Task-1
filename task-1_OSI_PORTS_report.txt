@@ -1,0 +1,36 @@
+
+
+The OSI Model
+
+The OSI (Open Systems Interconnection) model breaks network communication down into seven layers. Separating these functions makes it easier to see how data moves from an application on one machine to another, and where different types of security issues show up.
+
+At the bottom, Layer 1 (Physical) deals with raw bits moving over cables or wireless signals. Layer 2 (Data Link) handles local delivery between devices on the same network using MAC addresses, which is how switches forward frames. Layer 3 (Network) adds IP addresses and routes packets across different networks. Above that, Layer 4 (Transport) manages port numbers and decides whether traffic uses TCP (which checks for lost packets) or UDP (which sends data without a handshake).
+
+The top three layers sit closer to the software. Layer 5 (Session) opens and tracks active connections between hosts. Layer 6 (Presentation) handles data formatting and encryption like TLS. At the top, Layer 7 (Application) is where user-facing protocols such as HTTP and SSH actually run.
+
+
+------------------------------------------------
+
+Common Ports and Protocols
+
+When a machine receives network traffic, port numbers at the Transport layer tell the operating system which program should handle it.
+
+HTTP (TCP port 80) transfers web pages in plain text. Because nothing is encrypted, anyone sitting on the same network path can read the traffic, including login forms or session cookies.
+
+HTTPS (TCP port 443) fixes that by running HTTP inside a TLS connection. The server presents a certificate to prove its identity, and the traffic is encrypted so third parties on the wire cannot read or alter it. Running "curl -I [https://example.com](https://example.com)" in the terminal connects over this port.
+
+SSH (TCP port 22) gives administrators encrypted remote shell access and file transfers (via SCP or SFTP), replacing older unencrypted tools like Telnet. Because port 22 is exposed on many servers, it is a frequent target for automated password-guessing attacks if key-based login is not enforced.
+
+DNS (UDP port 53, and occasionally TCP port 53) turns domain names like "example.com" into IP addresses. Without DNS, you would have to type raw IP addresses to reach websites. Running "getent hosts example.com" shows how the system resolves a domain name before opening a connection.
+
+FTP (TCP ports 20 and 21) handles file transfers between a client and a server (port 21 for commands and port 20 for data). Like HTTP, standard FTP sends usernames, passwords, and files in plain text, so most modern setups replace it with SFTP over SSH.
+
+SMTP (TCP port 25, or 587 for client submission) sends outgoing email between mail servers. Attackers often abuse misconfigured SMTP servers for spam or phishing, which is why mail admins pair it with records like SPF and DKIM.
+
+DHCP (UDP ports 67 and 68) automatically hands out IP addresses and default gateway settings when a device joins a network. Without a rogue-DHCP block on switches, an attacker on the local network can answer DHCP requests first and redirect local traffic through their own machine.
+
+SMB (TCP port 445) lets Windows machines and Samba servers share files and printers over a network. Exposing port 445 directly to the public internet is risky and has historically been used by network worms like WannaCry to spread across unpatched systems.
+
+RDP (TCP port 3389) provides graphical remote desktop access on Windows systems. Leaving port 3389 open to the internet without a VPN or network-level authentication invites brute-force login attempts and credential stuffing.
+
+MySQL (TCP port 3306) is the default port used by MySQL and MariaDB databases to accept client connections. Databases are normally kept bound to "localhost" or an internal network so outside attackers cannot query them directly.
