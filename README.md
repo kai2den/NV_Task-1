@@ -6,7 +6,7 @@ This repository contains my terminal work for Task 1 (Linux & Networking Fundame
 
 I created `secret.txt` and `script.sh` in the project directory, then checked the default `umask` (`0022`) and initial permissions. I restricted `secret.txt` to `640` (`rw-r-----`) and made `script.sh` executable only for my user with `chmod u+x,go-rwx script.sh`. After that, I tested changing ownership of `secret.txt` to `root:root` with `chown` and switched it back to my account.
 
-screenshots/file_permissions.png
+[screenshots/file_permissions.png]
 
 ## 2. User Management
 
